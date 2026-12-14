@@ -1,0 +1,6 @@
+{
+  "name": "KOX v1",
+  "description": "Personal & Family Finance Workspace with integer-safe multi-currency accounting and local persistence.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

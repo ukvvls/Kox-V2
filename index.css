@@ -1,0 +1,137 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --kox-canvas: #f7f9fc;
+    --kox-surface: #ffffff;
+    --kox-surface-glass: rgba(255, 255, 255, var(--kox-glass-alpha, 0.66));
+    --kox-surface-subtle: #f1f5f9;
+    --kox-border: rgba(15, 23, 42, 0.08);
+    --kox-border-strong: rgba(15, 23, 42, 0.14);
+    --kox-text-primary: #11171d;
+    --kox-text-secondary: #475569;
+    --kox-text-muted: #64748b;
+    --kox-accent-blue: #557f8b;
+    --kox-accent-emerald: #23836f;
+    --kox-accent-coral: #e11d48;
+    --kox-accent-amber: #d97706;
+    --kox-accent-violet: #71858a;
+    --kox-accent-soft: rgba(85, 127, 139, 0.12);
+  }
+
+  .dark {
+    --kox-canvas: #0a0e12;
+    --kox-surface: #11171d;
+    --kox-surface-glass: rgba(19, 27, 33, var(--kox-glass-alpha, 0.58));
+    --kox-surface-subtle: #171f26;
+    --kox-border: rgba(225, 235, 239, 0.085);
+    --kox-border-strong: rgba(225, 235, 239, 0.15);
+    --kox-text-primary: #edf2f3;
+    --kox-text-secondary: #b2bec2;
+    --kox-text-muted: #829096;
+    --kox-accent-blue: #83a7ad;
+    --kox-accent-emerald: #62a995;
+    --kox-accent-coral: #d77d78;
+    --kox-accent-amber: #c5a16a;
+    --kox-accent-violet: #87999c;
+    --kox-accent-soft: rgba(131, 167, 173, 0.14);
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    background-color: var(--kox-canvas);
+    color: var(--kox-text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-numeric {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.kox-panel {
+  background: var(--kox-surface-glass);
+  border: 1px solid var(--kox-border);
+  backdrop-filter: blur(var(--kox-glass-blur, 18px)) saturate(108%);
+  -webkit-backdrop-filter: blur(var(--kox-glass-blur, 18px)) saturate(108%);
+  box-shadow: 0 1px 0 rgba(255,255,255,0.025) inset;
+}
+
+.kox-glass-surface {
+  background: var(--kox-surface-glass);
+  backdrop-filter: blur(var(--kox-glass-blur, 18px)) saturate(110%);
+  -webkit-backdrop-filter: blur(var(--kox-glass-blur, 18px)) saturate(110%);
+  border: 1px solid var(--kox-border-strong);
+}
+
+.kox-floating-elevation {
+  box-shadow: 0 14px 36px -18px rgba(0, 0, 0, 0.62), 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+/* KOX V2: restrained glass, consistent geometry and accessible interaction states. */
+:root {
+  color-scheme: light;
+  --kox-radius-panel: 18px;
+  --kox-radius-control: 9px;
+  --kox-content-width: 1180px;
+}
+
+html.dark { color-scheme: dark; }
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--kox-canvas);
+  color: var(--kox-text-primary);
+}
+
+button, input, select, textarea { font: inherit; }
+button { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--kox-accent-blue);
+  outline-offset: 2px;
+}
+
+.kox-panel { border-radius: var(--kox-radius-panel); }
+.kox-glass-surface { border-radius: 18px; }
+
+/* Replace the loud default primary blue with KOX's muted mineral accent. */
+.bg-blue-600 { background-color: #557f8b !important; }
+.hover\:bg-blue-500:hover { background-color: #668f98 !important; }
+.text-blue-600, .dark .dark\:text-blue-400, .dark .dark\:text-blue-300 { color: #83a7ad !important; }
+.border-blue-500\/40 { border-color: rgba(131,167,173,.4) !important; }
+.focus\:border-blue-500:focus { border-color: #83a7ad !important; }
+
+@media (max-width: 640px) {
+  .kox-panel { border-radius: 15px; }
+  main { padding-bottom: calc(6.5rem + env(safe-area-inset-bottom)) !important; }
+}
+
+@supports not ((backdrop-filter: blur(1px))) {
+  .kox-panel, .kox-glass-surface { background: var(--kox-surface); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Stable financial numerals and compact chart sizing. */
+.font-numeric, .tabular-nums { font-variant-numeric: tabular-nums lining-nums; }
+.kox-chart-frame { width: 100%; height: 16rem; min-width: 0; }
+@media (max-width: 640px) { .kox-chart-frame { height: 14rem; } }
